@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1756c9">
+  <meta name="description" content="小学英语 Unit 1 单词发音与跟读练习，点击听发音，使用麦克风跟读并获得练习评分。">
+  <title>Unit 1 发音训练营</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="icon-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.7 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="icon-mic" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="12" rx="4"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24"><path d="m12 2 1.5 5.2L19 9l-5.5 1.8L12 16l-1.5-5.2L5 9l5.5-1.8L12 2Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></symbol>
+    <symbol id="icon-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.3 10.9 7.4-4.7M8.3 13.1l7.4 4.7"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+  </svg>
+
+  <header class="topbar" data-role="nav" data-height-px="76" data-single-line="true">
+    <a class="brand" href="#practice" aria-label="回到练习区">
+      <span class="brand-mark"><svg><use href="#icon-sound"/></svg></span>
+      <span>
+        <strong>Unit 1 发音训练营</strong>
+        <small>听一听，读一读，每次进步一点点</small>
+      </span>
+    </a>
+    <div class="header-actions">
+      <button class="icon-button" id="infoButton" type="button" aria-label="查看使用说明"><svg><use href="#icon-info"/></svg></button>
+      <button class="share-button" id="shareButton" type="button"><svg><use href="#icon-share"/></svg><span>分享</span></button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="progress-panel" aria-label="练习进度" data-layout="hero">
+      <div class="progress-copy">
+        <span class="eyebrow">今天的发音任务</span>
+        <h1>24 个单词，逐个闯关</h1>
+        <p data-role="hero-subtext">得分达到 80 分，这个单词就会点亮一颗星。</p>
+      </div>
+      <div class="progress-summary">
+        <div class="progress-ring" id="progressRing" style="--progress:0">
+          <span><strong id="masteredCount">0</strong><small>/ 24</small></span>
+        </div>
+        <div class="summary-stats">
+          <span><small>平均最高分</small><strong id="averageScore">0</strong></span>
+          <span><small>已跟读</small><strong id="attemptCount">0 次</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="practice-layout" id="practice">
+      <aside class="word-drawer" aria-label="Unit 1 单词列表">
+        <div class="drawer-heading">
+          <div><span class="eyebrow">单词卡</span><h2>选择一个单词</h2></div>
+          <button class="text-button" id="resetButton" type="button">重置成绩</button>
+        </div>
+        <div class="word-list" id="wordList"></div>
+      </aside>
+
+      <section class="practice-card" aria-labelledby="currentWord">
+        <div class="card-topline">
+          <span class="word-position" id="wordPosition">第 1 个 / 共 24 个</span>
+          <span class="page-tag" id="pageTag">课本 P.4</span>
+        </div>
+
+        <div class="word-stage">
+          <button class="word-play" id="wordPlayButton" type="button" aria-label="播放当前单词发音">
+            <span class="word-display" id="currentWord">where</span>
+            <span class="sound-disc"><svg><use href="#icon-sound"/></svg></span>
+          </button>
+          <p class="phonetic" id="phonetic">/weə(r)/</p>
+          <p class="meaning" id="meaning">在哪里；到哪里</p>
+          <p class="pronunciation-tip" id="pronunciationTip">嘴唇先收圆发 /w/，再轻轻滑向 /eə/。</p>
+        </div>
+
+        <div class="listen-row" aria-label="听发音">
+          <button class="secondary-button" id="normalSpeedButton" type="button"><svg><use href="#icon-sound"/></svg>标准发音</button>
+          <button class="secondary-button" id="slowSpeedButton" type="button"><span class="speed-mark">0.7×</span>慢速发音</button>
+        </div>
+
+        <div class="record-zone">
+          <button class="record-button" id="recordButton" type="button">
+            <span class="record-icon"><svg><use href="#icon-mic"/></svg></span>
+            <span><strong id="recordLabel">点一下，开始跟读</strong><small>请允许浏览器使用麦克风</small></span>
+          </button>
+          <p class="status-line" id="statusLine" aria-live="polite">先听两遍，再大声读出来。</p>
+        </div>
+
+        <section class="score-panel" id="scorePanel" aria-live="polite" hidden>
+          <div class="score-badge" id="scoreBadge" style="--score:0;--score-color:#e3a008"><span id="scoreValue">0</span><small>分</small></div>
+          <div class="score-copy">
+            <span class="eyebrow">本次练习结果</span>
+            <h3 id="scoreTitle">再试一次</h3>
+            <p>浏览器听到：<strong id="heardText">暂无</strong></p>
+            <p id="scoreFeedback">先听慢速发音，再清楚地读一遍。</p>
+          </div>
+        </section>
+
+        <section class="fallback-panel" id="fallbackPanel" hidden>
+          <h3>这台设备暂不支持自动评分</h3>
+          <p>仍可以听标准发音并跟读。建议使用最新版 Chrome、Edge 或 Safari，再检查麦克风权限。</p>
+        </section>
+
+        <div class="card-navigation">
+          <button class="previous-button" id="previousButton" type="button">上一个</button>
+          <button class="next-button" id="nextButton" type="button">下一个<svg><use href="#icon-arrow"/></svg></button>
+        </div>
+      </section>
+    </div>
+
+    <section class="privacy-strip">
+      <svg><use href="#icon-check"/></svg>
+      <p><strong>保护隐私：</strong>本站不保存录音。自动评分由浏览器语音识别完成，音频可能由浏览器的语音服务处理；分数仅供练习参考。</p>
+    </section>
+  </main>
+
+  <dialog class="info-dialog" id="infoDialog">
+    <form method="dialog">
+      <button class="dialog-close" type="submit" aria-label="关闭说明">×</button>
+      <span class="dialog-icon"><svg><use href="#icon-spark"/></svg></span>
+      <h2>这样练习最有效</h2>
+      <ol>
+        <li><strong>听两遍：</strong>先听标准发音，再听慢速发音。</li>
+        <li><strong>大声读：</strong>点麦克风，只读屏幕上的一个单词。</li>
+        <li><strong>看结果：</strong>80 分以上点亮星星，低于 80 分再试一次。</li>
+      </ol>
+      <p>评分是浏览器根据识别结果给出的练习估分，不是专业音素测评。</p>
+      <button class="dialog-confirm" type="submit">我知道了</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

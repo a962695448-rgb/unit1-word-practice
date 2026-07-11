@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Unit 1 发音训练营图标</title>
+  <rect width="512" height="512" rx="112" fill="#1756c9"/>
+  <path d="M102 118h246c42 0 76 34 76 76v100c0 42-34 76-76 76H236l-86 64v-64h-48c-42 0-76-34-76-76V194c0-42 34-76 76-76Z" fill="#ffc84a" stroke="#18324a" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M150 228v62h42l62 50V178l-62 50h-42Z" fill="#fff" stroke="#18324a" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M294 220c22 22 22 58 0 80M329 187c41 41 41 107 0 148" fill="none" stroke="#18324a" stroke-width="16" stroke-linecap="round"/>
+</svg>

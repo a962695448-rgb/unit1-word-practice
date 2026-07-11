@@ -1,0 +1,81 @@
+{
+  "pairs": [
+    {
+      "fg": "#18324a",
+      "bg": "#ffffff",
+      "role": "body",
+      "fg_name": "ink",
+      "bg_name": "surface"
+    },
+    {
+      "fg": "#526b82",
+      "bg": "#ffffff",
+      "role": "body",
+      "fg_name": "muted",
+      "bg_name": "surface"
+    },
+    {
+      "fg": "#18324a",
+      "bg": "#ffc84a",
+      "role": "body",
+      "fg_name": "ink",
+      "bg_name": "yellow"
+    },
+    {
+      "fg": "#123f99",
+      "bg": "#e9f1ff",
+      "role": "body",
+      "fg_name": "blue-text",
+      "bg_name": "blue-soft"
+    },
+    {
+      "fg": "#ffffff",
+      "bg": "#1756c9",
+      "role": "body",
+      "fg_name": "white",
+      "bg_name": "primary-button"
+    },
+    {
+      "fg": "#ffffff",
+      "bg": "#18324a",
+      "role": "body",
+      "fg_name": "white",
+      "bg_name": "dark-button"
+    },
+    {
+      "fg": "#11724e",
+      "bg": "#dff7ec",
+      "role": "body",
+      "fg_name": "success-text",
+      "bg_name": "success-soft"
+    },
+    {
+      "fg": "#96500a",
+      "bg": "#fff0d8",
+      "role": "body",
+      "fg_name": "warning-text",
+      "bg_name": "warning-soft"
+    },
+    {
+      "fg": "#a92f35",
+      "bg": "#ffe5e7",
+      "role": "body",
+      "fg_name": "error-text",
+      "bg_name": "error-soft"
+    },
+    {
+      "fg": "#7890aa",
+      "bg": "#ffffff",
+      "role": "ui",
+      "fg_name": "control-border",
+      "bg_name": "surface"
+    },
+    {
+      "fg": "#6785ad",
+      "bg": "#ffffff",
+      "role": "ui",
+      "fg_name": "secondary-border",
+      "bg_name": "surface"
+    }
+  ]
+}

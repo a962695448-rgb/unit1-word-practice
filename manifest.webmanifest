@@ -1,0 +1,19 @@
+{
+  "name": "Unit 1 发音训练营",
+  "short_name": "Unit 1 跟读",
+  "description": "小学英语 Unit 1 单词发音与跟读练习",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef4ff",
+  "theme_color": "#1756c9",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
